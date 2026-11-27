@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>龍降之地 Dragons Down — 單人手機冒險</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD (visible during gameplay) -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <span class="hud-badge turn-badge" id="hud-turn">第 1 / 30 回合</span>
+        <span class="hud-badge phase-badge" id="hud-phase">行動階段</span>
+      </div>
+      <div class="hud-stats">
+        <span class="stat-pill" title="傳奇點數">🏆 <b id="hud-lp">0</b></span>
+        <span class="stat-pill" title="聲望">⭐ <b id="hud-fame">0</b></span>
+        <span class="stat-pill" title="金幣">🪙 <b id="hud-gold">0</b></span>
+        <span class="stat-pill" title="生命">❤️ <b id="hud-hp">0</b></span>
+      </div>
+    </header>
+
+    <!-- Main Screen Container -->
+    <main id="screen-container">
+      <!-- 1. Title & Scenario Selection -->
+      <section id="screen-title" class="screen active">
+        <div class="title-hero">
+          <div class="title-crest">🐉</div>
+          <h1>龍降之地</h1>
+          <p class="subtitle">DRAGONS DOWN · 單人手機網頁版</p>
+          <p class="tagline">忠實還原桌遊規則與劇本書單人冒險：探索六角板塊、搜尋隱密小徑、掠奪寶庫、分配行動方塊與巨龍決戰！</p>
+        </div>
+
+        <div class="section-label">選擇劇本（來自官方劇本書）</div>
+        <div id="scenario-list" class="scenario-list"></div>
+
+        <div class="footer-note">
+          <button id="btn-rules-quick" class="btn btn-ghost btn-sm">📖 規則速查</button>
+        </div>
+      </section>
+
+      <!-- 2. Hero Creation -->
+      <section id="screen-hero" class="screen">
+        <div class="screen-header">
+          <button class="btn-back" id="btn-back-title">← 返回</button>
+          <h2 id="hero-scenario-title">建立英雄</h2>
+        </div>
+
+        <div class="hero-setup-body">
+          <div class="picker-block">
+            <div class="section-label">1. 選擇血統（Lineage）</div>
+            <div id="lineage-picker" class="card-carousel"></div>
+          </div>
+
+          <div class="picker-block">
+            <div class="section-label">2. 選擇職業（Class）</div>
+            <div id="class-picker" class="card-carousel"></div>
+          </div>
+
+          <!-- Scenario 4 Destiny Points (hidden for other scenarios) -->
+          <div id="destiny-picker" class="picker-block hidden">
+            <div class="section-label">3. 分配 4 點命運志向（劇本四專屬）</div>
+            <p class="hint-text">剩餘點數：<b id="destiny-remaining">4</b></p>
+            <div class="destiny-grid" id="destiny-grid"></div>
+          </div>
+
+          <div class="hero-summary-card" id="hero-summary"></div>
+        </div>
+
+        <div class="sticky-bottom-bar">
+          <button id="btn-start-game" class="btn btn-primary btn-lg btn-block">⚔️ 踏入龍降之地</button>
+        </div>
+      </section>
+
+      <!-- 3. Gameplay Screen -->
+      <section id="screen-game" class="screen">
+        <!-- Tab Views -->
+        <div id="tab-map" class="tab-view active">
+          <div class="map-toolbar">
+            <div class="location-info" id="location-info">要塞 · 空地 3</div>
+            <div class="action-pips" id="action-pips"></div>
+          </div>
+
+          <!-- Interactive Hex Map -->
+          <div class="map-viewport" id="map-viewport">
+            <div class="map-canvas" id="map-canvas"></div>
+          </div>
+
+          <!-- Current Clearing Status Strip -->
+          <div class="clearing-strip" id="clearing-strip"></div>
+
+          <!-- Action Buttons Grid -->
+          <div class="action-dock" id="action-dock"></div>
+        </div>
+
+        <div id="tab-hero" class="tab-view">
+          <div class="hero-board-scroll" id="hero-board-view"></div>
+        </div>
+
+        <div id="tab-log" class="tab-view">
+          <div class="log-header">
+            <h3>冒險日誌</h3>
+            <button id="btn-scenario-info" class="btn btn-ghost btn-sm">📜 劇本目標</button>
+          </div>
+          <div class="log-list" id="log-list"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+          <button class="nav-btn active" data-tab="map"><span>🗺️</span><small>地圖</small></button>
+          <button class="nav-btn" data-tab="hero"><span>🛡️</span><small>英雄板</small></button>
+          <button class="nav-btn" data-tab="log"><span>📜</span><small>日誌</small></button>
+        </nav>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-sheet" id="modal-sheet"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
