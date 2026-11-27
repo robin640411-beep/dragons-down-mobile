@@ -196,7 +196,7 @@ function renderMap() {
     const tile = st.placedTiles[slot.slotId];
     if (!tile) {
       if (explorable.includes(slot.slotId)) {
-        html += `<button class="explore-slot" data-explore="${slot.slotId}" style="left:${slot.x + 125}px;top:${slot.y + 109}px">＋ 探索新板塊</button>`;
+        html += `<button class="explore-slot" data-explore="${slot.slotId}" style="left:${slot.x + 120}px;top:${slot.y + 120}px">＋ 探索新板塊</button>`;
       }
       continue;
     }
@@ -204,11 +204,11 @@ function renderMap() {
     // Draw internal paths on SVG
     const getPos = (num) => {
       const c = tile.def.clearings.find(x => x.num === num);
-      return { x: slot.x + c.rx * 250, y: slot.y + c.ry * 218 };
+      return { x: slot.x + c.rx * 240, y: slot.y + c.ry * 240 };
     };
     for (const [a, b] of tile.def.paths) {
       const p1 = getPos(a), p2 = getPos(b);
-      svgLines += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="rgba(226,177,91,0.55)" stroke-width="3" />`;
+      svgLines += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="rgba(226,177,91,0.45)" stroke-width="2.5" />`;
     }
     for (const key of tile.discoveredHidden) {
       const [a, b] = key.split('-').map(Number);
@@ -226,8 +226,8 @@ function renderMap() {
 
     // Clearings
     for (const c of tile.def.clearings) {
-      const cx = slot.x + c.rx * 250;
-      const cy = slot.y + c.ry * 218;
+      const cx = slot.x + c.rx * 240;
+      const cy = slot.y + c.ry * 240;
       const isCur = h.slotId === slot.slotId && h.clearing === c.num;
       const isReach = reachable.some(r => r.slotId === slot.slotId && r.clearing === c.num);
       const mons = tile.monsters[c.num] || [];
